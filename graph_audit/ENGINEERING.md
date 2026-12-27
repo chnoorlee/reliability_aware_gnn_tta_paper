@@ -1,0 +1,3 @@
+# Execution amendment before scoring fresh destination predictions
+
+The first four-worker CPU run is a profiling pilot. The native sparse backward pass repeatedly prepares a transpose. The full experiment starts again in a new directory with cached transposes and the first fixed SAGE input, after output and gradient checks. Do not use pilot panels to replace any full-run predictions. Use the original splits, hyperparameters, seeds, candidate construction, sampling and scoring. The archived temporal import is separately sealed. The GPU driver was unavailable to the training runtime. All fresh jobs are deterministic single-thread CPU workers on the same server.

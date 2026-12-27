@@ -1,0 +1,114 @@
+{
+  "repository": "https://github.com/shenxiaocam/ACDNE",
+  "commit": "b3cafed35a75c5c087d5b1ad5667a6bfaee19992",
+  "source_tree": "https://github.com/shenxiaocam/ACDNE/tree/b3cafed35a75c5c087d5b1ad5667a6bfaee19992/ACDNE_codes/input",
+  "paper": "https://doi.org/10.1609/aaai.v34i03.5692",
+  "paper_table": "Table 1 and citation data description on page 6 of the paper",
+  "schema_time_utc": "2026-12-27T12:28:47.316072+00:00",
+  "local_copy": "Byte-for-byte copy of the ACDNE author release with case-normalized filenames. Identity with a processed PyGDA or ASN split has not been established.",
+  "rights": "No explicit data redistribution permission found in this release. Retain the source URLs and file digests for reproduction.",
+  "attributes": "Title bag-of-words, common 6775-column vocabulary",
+  "labels": "Five research areas. Some rows have two positives. No collapse or conversion has been applied.",
+  "adjacency": "Undirected citation networks including original self-loops. Number of stored entries and diagonal entries refer to the unmodified matrices.",
+  "files": {
+    "ACMv9.mat": {
+      "url": "https://raw.githubusercontent.com/shenxiaocam/ACDNE/b3cafed35a75c5c087d5b1ad5667a6bfaee19992/ACDNE_codes/input/acmv9.mat",
+      "bytes": 1107832,
+      "sha256": "ee072387b0ea6599d9e9b4e60957b7b690aae4eb30adb3b9968a1e2c4e36cd74",
+      "git_blob_sha1": "974f1a3a58a9d419d621cb6aa3f999cb7a8962d0",
+      "mat_schema": {
+        "attrb": {
+          "shape": [
+            9360,
+            6775
+          ],
+          "mat_type": "double"
+        },
+        "group": {
+          "shape": [
+            9360,
+            5
+          ],
+          "mat_type": "double"
+        },
+        "network": {
+          "shape": [
+            9360,
+            9360
+          ],
+          "mat_type": "sparse"
+        }
+      },
+      "adjacency_nonzeros": 31158,
+      "self_loops": 46,
+      "single_label_rows": 8779,
+      "two_label_rows": 581
+    },
+    "Citationv1.mat": {
+      "url": "https://raw.githubusercontent.com/shenxiaocam/ACDNE/b3cafed35a75c5c087d5b1ad5667a6bfaee19992/ACDNE_codes/input/citationv1.mat",
+      "bytes": 1031712,
+      "sha256": "98f8f96b4d6141ad6d413bbc43116da54462e10a6b5e10d1b056202f82520c25",
+      "git_blob_sha1": "b03da2a0e45d3ee53b083e59274faf17ae56b987",
+      "mat_schema": {
+        "attrb": {
+          "shape": [
+            8935,
+            6775
+          ],
+          "mat_type": "double"
+        },
+        "group": {
+          "shape": [
+            8935,
+            5
+          ],
+          "mat_type": "double"
+        },
+        "network": {
+          "shape": [
+            8935,
+            8935
+          ],
+          "mat_type": "sparse"
+        }
+      },
+      "adjacency_nonzeros": 30211,
+      "self_loops": 15,
+      "single_label_rows": 8769,
+      "two_label_rows": 166
+    },
+    "DBLPv7.mat": {
+      "url": "https://raw.githubusercontent.com/shenxiaocam/ACDNE/b3cafed35a75c5c087d5b1ad5667a6bfaee19992/ACDNE_codes/input/dblpv7.mat",
+      "bytes": 558772,
+      "sha256": "986b5505025a188a2526be37225408bbb1eef2da8b643775ad3f7e1c12768932",
+      "git_blob_sha1": "10eb3823ad0df66eafcb5ee97051188386b4df65",
+      "mat_schema": {
+        "attrb": {
+          "shape": [
+            5484,
+            6775
+          ],
+          "mat_type": "double"
+        },
+        "group": {
+          "shape": [
+            5484,
+            5
+          ],
+          "mat_type": "double"
+        },
+        "network": {
+          "shape": [
+            5484,
+            5484
+          ],
+          "mat_type": "sparse"
+        }
+      },
+      "adjacency_nonzeros": 16247,
+      "self_loops": 13,
+      "single_label_rows": 5469,
+      "two_label_rows": 15
+    }
+  }
+}

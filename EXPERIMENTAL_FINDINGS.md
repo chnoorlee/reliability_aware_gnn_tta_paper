@@ -1,6 +1,6 @@
 # Experimental Findings
 
-This note summarizes the frozen results used by the current manuscript. Values below come from the raw results and derived analyses listed in `submission_artifact_manifest.json`. The full interpretation, protocol, and limitations remain in the manuscript sources distributed in `reliability_audit_artifact_v1.zip`.
+This note describes the historical zero-query study. The held-out summary uses the corrected strict integer boundary described in the repository README. Values below come from the raw results and derived analyses listed in `submission_artifact_manifest.json`. The full interpretation, protocol, and limitations remain in the manuscript sources distributed in `reliability_audit_artifact_v1.zip`.
 
 ## Held-out endpoint replay
 
@@ -9,11 +9,11 @@ The held-out matrix contains 108 paired runs per adapter across six graphs. A ma
 | Adapter | Coverage | Harm recall | Accepted harmful / all harmful | Accepted-set harm risk | Retained material utility | Prevented material downside | Mean deployed gain |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Weighted entropy | 48.1% | 67.7% | 20 / 62 | 38.5% | 46.1% | 87.3% | -0.56 pp |
-| Uniform entropy | 59.3% | 51.6% | 30 / 62 | 46.9% | 68.1% | 77.5% | -1.04 pp |
+| Uniform entropy | 59.3% | 53.3% | 28 / 60 | 43.8% | 67.1% | 77.8% | -1.04 pp |
 
 The graph-block composition-sensitivity intervals for mean deployed gain were `[-1.16, -0.09]` pp and `[-1.71, -0.39]` pp. Hierarchical graph-then-seed intervals were `[-1.42, 0.18]` pp and `[-2.15, -0.04]` pp. These are sensitivity analyses over the six observed graph identities, not confidence intervals for an unspecified population of future graphs.
 
-The gate prevented much of the aggregate downside, but it neither removed all material harm nor preserved all available benefit. The weighted and uniform policies discarded 53.9% and 31.9% of material positive utility, respectively.
+The gate prevented much of the aggregate downside, but it neither removed all material harm nor preserved all available benefit. The weighted and uniform policies discarded 53.9% and 32.9% of material positive utility, respectively.
 
 ## Scope-matched replay
 
@@ -56,7 +56,7 @@ All materially harmful finite candidates were rejected, but two methods operated
 
 ## Diagnostic ranking
 
-Prediction turnover had the largest pooled harm AUROC point estimates across the internal and official audits. For the internal adapters, pooled values were 0.885 and 0.861, while within-stratum concordance fell to 0.625 and 0.458. Only 12 of 36 strata per adapter contained both outcome classes, producing 24 comparable pairs. Turnover may therefore reflect exposure, change magnitude, or environment composition as well as directional harm.
+Prediction turnover had the largest pooled harm AUROC point estimates across the internal and official audits. For weighted entropy, pooled AUROC was 0.885 and within-stratum concordance was 0.625, with 24 comparable pairs in 12 of 36 strata. For uniform entropy the corrected values were 0.867 and 0.500, with 26 comparable pairs in 13 of 36 strata. Turnover may therefore reflect exposure, change magnitude, or environment composition as well as directional harm.
 
 ## Conclusion supported by these experiments
 

@@ -1,4 +1,12 @@
-# Reliability Auditing for Graph Neural Network Test-Time Adaptation
+# Fixed-graph audits of model updates
+
+The new [shared-label audit](graph_audit/README.md) contains the design and executable study code. It uses a fixed query budget and tests improvements relative to a source model. It has separate inputs and outputs from the historical study below.
+
+## Historical study and numerical correction
+
+The legacy archive retains its original outputs. Comparing integer changes in correct counts against the strict one-point boundary puts exact equality in the neutral category. This changes the uniform-entropy harmful count from 62 to 60 and the accepted harmful count from 30 to 28. Accepted sets and mean gains are unchanged. The corrected summaries below supersede those entries in the original archive. The archived scripts and verification steps below reproduce the original convention. They do not apply the integer-boundary correction.
+
+## Reliability Auditing for Graph Neural Network Test-Time Adaptation
 
 Code and evidence for **Reliability Auditing for Graph Neural Network Test-Time Adaptation: Identifiability, Risk-Coverage, and Rollback**.
 
@@ -8,8 +16,8 @@ The evidence supports an audit protocol, not a distribution-free safety guarante
 
 ## Main findings
 
-- In 216 held-out replays across six graphs and two entropy adapters, the frozen gate prevented **87.3%** of material downside for weighted entropy and **77.5%** for uniform entropy.
-- The same gate still admitted **20 of 62** and **30 of 62** materially harmful candidates, respectively. Mean deployed gains were **-0.56** and **-1.04 percentage points**.
+- In 216 held-out replays across six graphs and two entropy adapters, the frozen gate prevented **87.3%** of material downside for weighted entropy and **77.8%** for uniform entropy.
+- The same gate still admitted **20 of 62** and **28 of 60** materially harmful candidates, respectively. Mean deployed gains were **-0.56** and **-1.04 percentage points**.
 - Fixed-threshold decisions computed over all target nodes and benchmark evaluation nodes disagreed in **12 of 216** same-trajectory events, so proxy scope is part of the deployment claim.
 - In 72 official-configuration attempts, T3A and TSA-T3A deployed no candidates. Matcha-T3A deployed 1 of 24 attempts and produced 5 non-finite candidates that failed closed.
 - Prediction turnover had the strongest pooled harm-ranking point estimates, but its within-environment ordering weakened. It is a diagnostic lead, not a universal directional risk score.

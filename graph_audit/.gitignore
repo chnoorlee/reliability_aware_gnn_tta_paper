@@ -1,0 +1,17 @@
+inputs/
+prepared/
+predictions/
+tables/
+report/
+exhibits/
+diagnostics/
+fitlogs/
+temporal_logs/
+fresh_summary.csv
+sensitivity/
+paired/
+anchor/
+reproduced/
+*-replay/
+*.log
+*.mat

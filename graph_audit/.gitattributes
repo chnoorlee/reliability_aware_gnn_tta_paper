@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve the original bytes of the pre-scoring records.
+PLAN.md -text whitespace=cr-at-eol
+audit.py -text whitespace=cr-at-eol,-blank-at-eof
+citation_sources.json -text whitespace=cr-at-eol
