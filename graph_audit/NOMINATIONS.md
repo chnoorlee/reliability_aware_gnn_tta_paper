@@ -1,0 +1,5 @@
+# Alternative nominations at 64 queries
+
+After seeing the pooled comparison, especially the performance of smoothing on the citation networks, check every one of the five possible nominations at the same 64-query cap. This is a sensitivity analysis. Keep the original nomination intact. Report the mean gain of each of the five policies and the number of alternatives that can improve on the source. Each policy tests only the nominated candidate at level .05 using its own disagreement set. These policies do not share a 64-label sample and must not be combined into a selection rule.
+
+For the annual cases also test the action chosen from the preceding year's outcomes (STRATA.md). When the previous winner was the incumbent do nothing and charge zero. Report current queries and actual gain with and without requiring evidence on the new release, conditional on this historical nomination. Use only 2017 through 2020 for both. All probabilities for a nominated action are evaluated exactly with single.adoption.

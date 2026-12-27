@@ -8,6 +8,10 @@ One menu freezes a source decision vector and its alternatives on one specified 
 
 See [the study plan](PLAN.md), [reserved allocations](RESERVE.md), [engineering amendment](ENGINEERING.md) and [diagnostics](DIAGNOSTICS.md). These are internal records. Previously inspected collections are identified in the plan. Keep the fresh and historical studies separate. `fit.sh` is the superseded pilot. Use `study.sh` for the fresh fits.
 
+## Follow-up experiments
+
+For the pooled full-feature benchmarks, rolling ogbn-arxiv releases, single-update power, active comparison and histogram replay, see [RUN_EXTENSION.md](RUN_EXTENSION.md). These experiments can be reproduced independently of the original temporal logits.
+
 ## Reproduction
 
 Use an isolated directory copied from this folder on Linux with Bash, GNU coreutils and Python 3.12.3. The recorded CPU run used torch 2.8.0+cu128, NumPy 2.4.6, SciPy 1.18.1, pandas 3.1.2 and Matplotlib 3.11.2. Install pytest for the checks. The CUDA build of PyTorch runs on CPU here. Numerical equivalence across versions or hardware is not guaranteed.

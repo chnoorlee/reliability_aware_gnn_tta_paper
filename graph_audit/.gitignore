@@ -12,7 +12,16 @@ sensitivity/
 paired/
 anchor/
 constant/
+extension/
+logs/
+raw/
+*.npy
+*.npz
 reproduced/
 *-replay/
 *.log
 *.mat
+temporal_patterns.csv
+pattern_replay/
+verify/
+predictions.sha256
