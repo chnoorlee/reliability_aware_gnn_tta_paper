@@ -39,7 +39,9 @@ def summarize():
           "History inventory")
     check((data.group == "history") & (data.draws == REPS), "History metadata")
     raw = pd.concat([pd.read_csv(p) for p in sorted((ROOT/"scores"/"rolling").glob("*.csv"))])
-    baseline = raw.set_index(key, verify_integrity=True).loc[data.set_index(key).index]
+    original = raw.set_index(key)
+    check(original.index.is_unique, "Duplicate rolling scores")
+    baseline = original.loc[data.set_index(key).index]
     for column in ("n", "cost", "union_fraction"):
         equal(data[column].to_numpy(), baseline[column].to_numpy(), f"Unchanged {column}")
     names = ["source"] + [f"fixed_{j}" for j in range(1, 6)]
