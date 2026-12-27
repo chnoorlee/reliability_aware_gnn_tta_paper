@@ -60,6 +60,8 @@ A separate post hoc stress test changes the incumbent to Statistics on the fresh
 
 The accompanying review package provides a reporting-only route without the temporal archive. In a new working directory use the scripts and the supplied `tables/` and `diagnostics/` CSV files with their checksums. Run `python summarize.py`, then `python exhibits.py`, followed by `python sensitivity.py --counts sensitivity/target_counts.csv --out reproduced` with the supplied counts. This reproduces the aggregate tables and figures. The per-menu paired counts are supplied separately. Replaying individual draws requires the private arrays or recreating them from predictions.
 
+The [constant-action check](CONSTANT.md) uses `python constant.py` after the fresh-only or full panels have been generated. It compares choosing a single class from 64 random labels with auditing the original and expanded action sets on those same samples. The script writes menu-level and aggregate results in `constant/`. This is a post hoc comparison.
+
 ## Integrity and storage
 
 Use an empty workspace per run. A stopped run can contain partial files. Preserve it for inspection. Avoid reusing partial files as replacements in the scoring matrix. Keep generated inputs, labels, prediction arrays and private diagnostic arrays outside public version control. Historical results in the repository root are a different experiment using a different policy.

@@ -11,6 +11,7 @@ fresh_summary.csv
 sensitivity/
 paired/
 anchor/
+constant/
 reproduced/
 *-replay/
 *.log

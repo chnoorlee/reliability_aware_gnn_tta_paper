@@ -1,0 +1,11 @@
+# Constant predictions as feasible competitors
+
+Post hoc diagnostic motivated by the gap to the hindsight constant on Twitch. The original results and Statistics comparison are already known. Use all 360 fresh menus, their original source and the five frozen alternatives, and no additional tuning. Budget 64 and 512 independent uniform subsets per menu in a new seed namespace. Report separate Twitch and citation results. Multi-positive rows give one vote to every valid answer. Each such query still costs one node.
+
+* Always choose the class with the highest membership count on the sample, breaking ties by the first class index. Predict that class for the entire release.
+* Append one frozen vector per class that always predicts that class. This makes the disagreement union the entire release. Apply the original conditional test, Holm at 0.05 for all 5 + C candidates and the original ranking to the same sample. Report how often a constant action wins.
+* As a check, apply the same tests to the original five candidates using exactly those all-node samples.
+
+All actions including the source are scored on the entire fixed release. Gains, nonpositive replacements, material harm, coverage and Monte Carlo errors use the original definitions. The first policy always acts, without a release test. No claim of finite error control applies to that policy. Appending constants changes the menu and the correction. No comparison with the original Union is a single-factor contrast. The temporal archive has a different candidate family and is outside this check.
+
+Use `python constant.py` after preparing the fresh panels as described in README.md. For a fresh-only run, use `python fresh_summary.py --with-panels` first. The field `constant_action` counts an explicit constant action only, even if a fitted model also happens to predict a single class. Outputs in `constant/` contain only menu-level and aggregate results. The script checks the uniform labels and source counts against the fixed data, checks the exact expected binary accuracy by the hypergeometric distribution, and verifies all enlarged menus span the release. Rates are fractions and accuracy, gain and Monte Carlo errors are in percent or percentage points.
