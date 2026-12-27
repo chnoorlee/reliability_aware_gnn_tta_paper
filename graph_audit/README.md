@@ -30,6 +30,8 @@ python fresh_summary.py
 
 This produces all 360 fresh menus and their replays in `tables/{twitch,citation}`. Each worker writes separate CSV files. `fresh_summary.csv` validates and summarizes both new collections without requiring the historical archive. The script checks inventories and input hashes before scoring. Source models use source-only validation, with one seed fixing both a split and model initialization. The five candidates are stats, affine, proto, smooth and full. None can read the destination labels during construction. Label preparation and evaluation are separate from model fitting.
 
+For a fresh-only run that also reproduces the source-strength and incumbent checks, use `python fresh_summary.py --with-panels` in place of `python fresh_summary.py` in the sequence above. Then run `python sensitivity.py` and `python anchor.py`. This option creates a partial `report/` with an explicit marker. Use a separate workspace for the full report below.
+
 ## Archived study and full report
 
 Importing the temporal study requires the corresponding original deterministic archive under the digest recorded in `temporal.py`. It is an earlier project's output. Downloading the [OGB graph](https://ogb.stanford.edu/docs/nodeprop/) alone cannot recreate the original logits. The archive is not included in this repository. Use the following commands only with access to that archive. The full report deliberately fails on an incomplete collection.
