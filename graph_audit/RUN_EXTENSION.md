@@ -1,6 +1,6 @@
 # Reproducing the follow-up
 
-The follow-up changes the source models and menu of updates. It is a response to earlier outcomes. The fixed-noise active selector and the comparisons of all possible nominations are secondary checks. The full procedures are in EXTENSION.md, POOLED.md, EXT_METRICS.md, SINGLE.md, STRATA.md, NOMINATIONS.md, ACTIVE.md and PATTERNS.md.
+The follow-up changes the source models and menu of updates. It is a response to earlier outcomes. The fixed-noise active selector and the comparisons of all possible nominations are secondary checks. The full procedures are in EXTENSION.md, POOLED.md, EXT_METRICS.md, SINGLE.md, STRATA.md, NOMINATIONS.md, ACTIVE.md, [HISTORY.md](HISTORY.md) and PATTERNS.md.
 
 ## Reporting without individual records
 
@@ -9,22 +9,24 @@ Unpack the extension review archive into a fresh working directory. Verify its m
 ```bash
 set -euo pipefail
 sha256sum -c --quiet FILES.sha256
-mkdir -p verify/extension/active
+mkdir -p verify/extension/{active,history}
 cp *.py temporal_patterns.csv verify/
 cp -r extension/{scores,single} verify/extension/
 cp -r extension/active/parts verify/extension/active/
+cp -r extension/history/parts verify/extension/history/
 (
   cd verify
   python extension_report.py
   python active.py --report
+  python history.py --report
   python patterns.py replay temporal_patterns.csv --out pattern_replay
 )
-for item in extension/report/*.csv extension/active/*.csv pattern_replay/*.csv; do
+for item in extension/report/*.csv extension/active/*.csv extension/history/*.csv pattern_replay/*.csv; do
   cmp "$item" "verify/$item"
 done
 ```
 
-This regenerates the main follow-up tables, leave-one-target-out diagnostics, active comparison, budget figure and a separate simulation of the original temporal menus. Font availability and package versions can affect file bytes. Use the supplied menu and class tables to inspect additional diagnostics. New subgroup scoring requires predictions and labels. The checksums in logs record the original design, inputs and intermediate files used for that run. Some intermediate files are intentionally absent from the archive. FILES.sha256 covers the distributed files.
+This regenerates the main follow-up tables, leave-one-target-out diagnostics, active comparison, previous-winner comparison, budget figure and a separate simulation of the original temporal menus. Font availability and package versions can affect file bytes. Use the supplied menu and class tables to inspect additional diagnostics. New subgroup scoring requires predictions and labels. The checksums in logs record the original design, inputs and intermediate files used for that run. Some intermediate files are intentionally absent from the archive. FILES.sha256 covers the distributed files.
 
 ## Training and scoring from public inputs
 
@@ -57,6 +59,8 @@ python strata.py
 python nominations.py
 python active.py --part 0 --workers 1
 python active.py --report
+python history.py --part 0 --workers 1
+python history.py --report
 python extension_check.py --stage decisions --all-seeds
 ```
 
@@ -66,5 +70,6 @@ The reported run uses five workers per training script and three per scoring and
 
 * The 45 pooled matrices and 25 annual matrices produce 95 reference-specific menus. Annual comparisons use the same predictions twice. Each group is summarized separately. All caps are fixed looks on shared prefixes. Score files contain 5,635 method-by-menu-by-cap records including fixed actions.
 * The 665 exact adoption calculations for the nominated single action have zero Monte Carlo error. In nominations, five hypothetical policies each receive their own budget. The preceding-year rule covers just 2017 through 2020. Use the matched historical summaries in strata for comparisons.
+* The post hoc history analysis uses 2016 for initialization and yields 840 rows from 20 later menus. Its report requires all five years of rolling scores. The release version adds consistency checks to the original report. The follow-up archive keeps the original history script and design in as_run/ for comparison with logs/history_design.sha256.
 * The active files contain 285 reference-by-menu-by-noise records for the 64-label cap. The report validates every action count against the corresponding fixed-action gain. In all follow-up summaries, accuracies are percentages, gains and their Monte Carlo standard errors are percentage points, and event rates are fractions. A leave-one-out row removes the destination or year from aggregation only.
 * The separate original temporal replay uses joint outcome counts and a new random stream. See PATTERNS.md for the information retained and lost. It does not supply another independent dataset.
